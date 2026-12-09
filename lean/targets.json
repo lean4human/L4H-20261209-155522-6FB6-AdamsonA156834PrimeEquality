@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155522-6FB6-AdamsonA156834PrimeEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n>1$, $a(n)=n$ if and only if $n$ is prime.",
+          "title": "Adamson’s OEIS A156834 prime-equality conjecture",
+          "value": "The conjecture identifies the prime indices by the value of a totient-weighted sum of entries in the Eratosthenes–Pascal triangle."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n>1$，$a(n)=n$ 当且仅当 $n$ 是素数。",
+          "title": "Adamson 的 OEIS A156834 素数等值猜想",
+          "value": "猜想用 Eratosthenes–Pascal 三角形各行的欧拉函数加权和判别哪些行号是素数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gary W. Adamson"
+        ],
+        "locator": "Revision 20, COMMENTS (“Conjecture: for n>1, a(n) = n iff n is prime.”) and FORMULA (divisor sum credited to Seiichi Manyama).",
+        "path": "README.md",
+        "prior_credit": "Gary W. Adamson posed the conjecture in OEIS A156834. Seiichi Manyama is credited with the totient-weighted divisor-sum formula. Proposition 6 of el Abdalaoui, Dahmoune, and Ziadi’s arXiv v1 gives the binomial matrix entries used in that formula. The pinned TrureTuring theorem proves the full biconditional for every n > 1.",
+        "revision": "7eeb83d558e8dc96cf974f47afac2886901d6bae",
+        "sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205"
+      },
+      "state": "preparing",
+      "target_digest": "7c8f92ed5ad74b1d5092427d044b27c4d0504f16dcdd1d35be1b8e8543ab8690"
+    }
+  }
 }
