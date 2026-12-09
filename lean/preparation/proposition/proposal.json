@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, define the OEIS A156834 term by\n\n$$\na(n)=\\sum_{d\\mid n}\\varphi(d)\\binom{d+n/d-2}{d-1}.\n$$\n\nThe sum runs over all positive divisors of $n$, and $\\varphi$ is Euler’s totient function.",
+      "id": "divisor-sum",
+      "lean_fragment": "def adamsonA156834 (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, Nat.totient d * Nat.choose (d + n / d - 2) (d - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$, $a(n)=n$ if and only if $n$ is prime.",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 1 < n → (adamsonA156834 n = n ↔ Nat.Prime n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$, $a(n)=n$ if and only if $n$ is prime.",
+      "id": "equality-implies-prime",
+      "lean_fragment": "adamsonA156834 n = n ↔ Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>1$, $a(n)=n$ if and only if $n$ is prime.",
+      "id": "prime-implies-equality",
+      "lean_fragment": "adamsonA156834 n = n ↔ Nat.Prime n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7eeb83d558e8dc96cf974f47afac2886901d6bae",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the sequence by its divisor sum and states both implications at every index greater than one.",
+      "credit": "Gary W. Adamson proposed the conjecture in OEIS A156834. Seiichi Manyama supplied the divisor-sum formula. Proposition 6 of el Abdalaoui, Dahmoune, and Ziadi provides the binomial entry. TrureTuring supplies the pinned formal proof.",
+      "motivation": "The conjecture identifies prime indices through a totient-weighted row sum of the Eratosthenes–Pascal triangle.",
+      "statement": "Prove that for every integer $n>1$, $a(n)=n$ if and only if $n$ is prime.",
+      "title": "Adamson’s OEIS A156834 prime-equality conjecture"
+    },
+    "zh": {
+      "contribution": "冻结目标以正约数和定义数列，并对每个大于一的下标陈述等值与素性之间的两个蕴含。",
+      "credit": "Gary W. Adamson 在 OEIS A156834 提出猜想，Seiichi Manyama 给出约数和公式。el Abdalaoui、Dahmoune 与 Ziadi 的命题 6 给出二项式项，固定版本中的完整形式化证明归功于 TrureTuring。",
+      "motivation": "猜想通过 Eratosthenes–Pascal 三角形的欧拉函数加权行和判别素数下标。",
+      "statement": "证明对每个整数 $n>1$，$a(n)=n$ 当且仅当 $n$ 是素数。",
+      "title": "Adamson 的 OEIS A156834 素数等值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155522-6FB6-AdamsonA156834PrimeEquality",
+  "review_scope": {
+    "boundary_cases": "The quotient is at least one on each positive divisor, so both binomial entries are nonnegative and the upper entry is at least the lower. The value at one is one. The target starts at two.",
+    "correspondence": {
+      "conclusion": "The sequence term equals its index if and only if the index is prime. Each implication is required over the full range.",
+      "correspondence": "Positive integer indices correspond to natural numbers with the same guard. Exact divisor quotients and nonnegative binomial entries agree with Lean natural arithmetic.",
+      "definitions": "FORMULA uses all positive divisors, Euler’s totient at the divisor, and the binomial whose entries are the divisor plus the quotient minus two and the divisor minus one.",
+      "hypotheses": "Every eligible index is an integer strictly greater than one. The sequence definition applies at all positive integer indices.",
+      "reviewer": "site-review-HRewWqx6crWml72ilp9JhEH5gXhZcKUrmZV2nDHkT9Q",
+      "scope": "The target translates Adamson’s weighted conjecture in the OEIS entry. The arXiv v1 paper contributes the triangle entry in Proposition 6.",
+      "source_statement": "OEIS A156834 revision 20 COMMENTS asks whether the term equals its index if and only if the index is prime, for every index greater than one."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Nat.Totient. The pinned TrureTuring declaration is used by the solution citation.",
+    "domains": "The index and positive divisors lie in the natural numbers. Sequence terms and binomial coefficients are also natural numbers.",
+    "nonvacuity": "The domain has both prime and composite indices. Indices two and four witness this, and their divisor sets are nonempty.",
+    "preparer": "site-publication-7eeb83d558e8dc96cf974f47afac2886901d6bae",
+    "reviewer": "site-review-HRewWqx6crWml72ilp9JhEH5gXhZcKUrmZV2nDHkT9Q",
+    "source_sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205",
+    "target_digest": "7c8f92ed5ad74b1d5092427d044b27c4d0504f16dcdd1d35be1b8e8543ab8690"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gary W. Adamson"
+    ],
+    "locator": "Revision 20, COMMENTS (“Conjecture: for n>1, a(n) = n iff n is prime.”) and FORMULA (divisor sum credited to Seiichi Manyama).",
+    "path": "README.md",
+    "prior_credit": "Gary W. Adamson posed the conjecture in OEIS A156834. Seiichi Manyama is credited with the totient-weighted divisor-sum formula. Proposition 6 of el Abdalaoui, Dahmoune, and Ziadi’s arXiv v1 gives the binomial matrix entries used in that formula. The pinned TrureTuring theorem proves the full biconditional for every n > 1.",
+    "revision": "7eeb83d558e8dc96cf974f47afac2886901d6bae",
+    "sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205"
+  },
+  "source_digest": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205",
+  "sources": {
+    "README.md": {
+      "sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Totient\n\n/-- The totient-weighted divisor sum defining OEIS A156834 at positive indices. -/\ndef adamsonA156834 (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, Nat.totient d * Nat.choose (d + n / d - 2) (d - 1)\n\n/-- Gary W. Adamson's conjecture in the COMMENTS of OEIS A156834, revision 20. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → (adamsonA156834 n = n ↔ Nat.Prime n)\n",
+    "state": "preparing",
+    "target_digest": "7c8f92ed5ad74b1d5092427d044b27c4d0504f16dcdd1d35be1b8e8543ab8690"
+  },
+  "target_id": "proposition"
+}

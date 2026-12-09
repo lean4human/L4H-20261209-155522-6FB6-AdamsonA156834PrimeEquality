@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one has sole divisor one and binomial entries both zero. The total Lean definition extends to zero outside the stated sequence domain.",
+      "clause": "divisor-sum",
+      "conclusion": "Lean uses the weight at the divisor, the divisor plus quotient minus two as the upper entry, and the divisor minus one as the lower entry.",
+      "definitions": "Nat.divisors enumerates the positive divisors of a positive index. Nat.totient gives the weight and Nat.choose gives the binomial coefficient.",
+      "dependencies": "The frozen file imports Mathlib.Data.Nat.Totient for the natural-number operations used by the definition.",
+      "hypotheses": "At a positive index each divisor in the sum and the exact quotient by that divisor are positive integers.",
+      "nonvacuity": "Each positive index has at least the divisor one. Index two includes both one and two.",
+      "quantifiers": "The formula defines a term at every positive index and sums once over each positive divisor of that index.",
+      "scope_and_credit": "Seiichi Manyama supplies the weighted sum. Proposition 6 of el Abdalaoui, Dahmoune, and Ziadi supplies the divisor-supported binomial entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise excludes zero and one and starts at two. At one the formula gives equality even though one fails the primality predicate.",
+      "clause": "index-domain",
+      "conclusion": "The equality and primality form a biconditional at each eligible index under one universal quantifier.",
+      "definitions": "The same natural index is passed to adamsonA156834 and Nat.Prime. The equality compares natural numbers.",
+      "dependencies": "The guarded range uses standard Lean natural numbers and their strict order.",
+      "hypotheses": "The Lean premise one less than the index is the same strict lower bound as in Adamson’s COMMENTS entry.",
+      "nonvacuity": "Index two satisfies the premise and is prime. Index four also satisfies the premise and is composite.",
+      "quantifiers": "The universal quantifier ranges over every natural number satisfying the strict lower bound, which covers all integers greater than one.",
+      "scope_and_credit": "The universal range and strict lower bound come from Gary W. Adamson’s A156834 conjecture in revision 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes the equality case at index one, where the index fails the primality predicate.",
+      "clause": "equality-implies-prime",
+      "conclusion": "The forward projection yields Nat.Prime n whenever the sequence value equals n at an eligible index.",
+      "definitions": "The equality uses the totient-weighted value from the source formula. The consequent uses ordinary natural-number primality.",
+      "dependencies": "This direction uses the frozen sequence definition and Mathlib’s Nat.Prime under the same natural-number guard.",
+      "hypotheses": "The shared index satisfies the strict lower bound. Equality to the index is the premise of this direction.",
+      "nonvacuity": "Index two meets the premise. Its two divisor contributions each have totient and binomial factor equal to one.",
+      "quantifiers": "The forward implication applies at every eligible index and tests equality and primality at that same index.",
+      "scope_and_credit": "This implication is the forward half of Adamson’s biconditional. The pinned TrureTuring result proves it throughout the stated domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least eligible index two is prime and lies within the scope. Zero and one are excluded by the shared guard.",
+      "clause": "prime-implies-equality",
+      "conclusion": "The reverse projection yields adamsonA156834 n equal to n for each eligible prime index.",
+      "definitions": "Nat.Prime means ordinary primality. The term on the left of the equality is the same totient-weighted divisor sum.",
+      "dependencies": "This direction uses Nat.Prime, natural-number equality, and the same Mathlib-based sequence definition in Target.lean.",
+      "hypotheses": "Primality is the premise of this direction under the shared strict lower bound.",
+      "nonvacuity": "Index two satisfies both the strict lower bound and the prime premise, providing an admissible instance.",
+      "quantifiers": "The reverse implication applies at every eligible prime index, with that same index used on both sides of the equality.",
+      "scope_and_credit": "This implication is the reverse half of Adamson’s biconditional. The pinned TrureTuring result proves it alongside the forward implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6e50a686354732bdcabda853cef8fcc339af463096b8c0be8261ef59c060466",
+  "repository": "lean4human/L4H-20261209-155522-6FB6-AdamsonA156834PrimeEquality",
+  "reviewer_operation": "site-review-HRewWqx6crWml72ilp9JhEH5gXhZcKUrmZV2nDHkT9Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived revision-20 OEIS entry provides the weighted divisor formula and the biconditional for every index greater than one. The frozen README contains those same mathematical obligations, and the four clauses anchor the sum, guard, and both directions to literal Lean fragments. Proposition 6 of arXiv:1301.3751v1 independently identifies the divisor-supported binomial entry. The frozen target has the same domain, operations, equality, and primality predicate.",
+  "source_digest": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205",
+  "target_id": "proposition"
+}

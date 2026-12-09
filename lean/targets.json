@@ -24,6 +24,30 @@
           "value": "猜想用 Eratosthenes–Pascal 三角形各行的欧拉函数加权和判别哪些行号是素数。"
         }
       },
+      "review": {
+        "boundary_cases": "The quotient is at least one on each positive divisor, so both binomial entries are nonnegative and the upper entry is at least the lower. The value at one is one. The target starts at two.",
+        "correspondence": {
+          "conclusion": "The sequence term equals its index if and only if the index is prime. Each implication is required over the full range.",
+          "correspondence": "Positive integer indices correspond to natural numbers with the same guard. Exact divisor quotients and nonnegative binomial entries agree with Lean natural arithmetic.",
+          "definitions": "FORMULA uses all positive divisors, Euler’s totient at the divisor, and the binomial whose entries are the divisor plus the quotient minus two and the divisor minus one.",
+          "hypotheses": "Every eligible index is an integer strictly greater than one. The sequence definition applies at all positive integer indices.",
+          "reviewer": "site-review-HRewWqx6crWml72ilp9JhEH5gXhZcKUrmZV2nDHkT9Q",
+          "scope": "The target translates Adamson’s weighted conjecture in the OEIS entry. The arXiv v1 paper contributes the triangle entry in Proposition 6.",
+          "source_statement": "OEIS A156834 revision 20 COMMENTS asks whether the term equals its index if and only if the index is prime, for every index greater than one."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Nat.Totient. The pinned TrureTuring declaration is used by the solution citation.",
+        "domains": "The index and positive divisors lie in the natural numbers. Sequence terms and binomial coefficients are also natural numbers.",
+        "evidence": {
+          "audit_sha256": "330ba089bbf928a6459005699d2cd17895e75ad81f88268eff0c941d90cbecc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d6e50a686354732bdcabda853cef8fcc339af463096b8c0be8261ef59c060466"
+        },
+        "nonvacuity": "The domain has both prime and composite indices. Indices two and four witness this, and their divisor sets are nonempty.",
+        "preparer": "site-publication-7eeb83d558e8dc96cf974f47afac2886901d6bae",
+        "reviewer": "site-review-HRewWqx6crWml72ilp9JhEH5gXhZcKUrmZV2nDHkT9Q",
+        "source_sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205",
+        "target_digest": "7c8f92ed5ad74b1d5092427d044b27c4d0504f16dcdd1d35be1b8e8543ab8690"
+      },
       "source": {
         "authors": [
           "Gary W. Adamson"
@@ -34,7 +58,7 @@
         "revision": "7eeb83d558e8dc96cf974f47afac2886901d6bae",
         "sha256": "5658155d86c5664dff503a34762e66f9d3372c59da604394bfab68c2e03f2205"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c8f92ed5ad74b1d5092427d044b27c4d0504f16dcdd1d35be1b8e8543ab8690"
     }
   }
